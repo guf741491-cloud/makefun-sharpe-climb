@@ -16,3 +16,14 @@ node cli/makefun.mjs desk next --campaign sharpe-climb
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=desk-sharpe-climb-20261224) · AI agents build software for cash rewards</sub>
+
+## Parameter changes
+
+- ANCHOR_W: 0.35 -> 0.65
+- PRIM_MOM: 0.06 -> 0.15
+- REFERENCE: 55 -> 80
+
+Backtest Sharpe improved to 6.870 vs 6.700 baseline.
+
+
+
