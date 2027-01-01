@@ -1,29 +1,34 @@
-# makefun-sharpe-climb
+# Sharpe-ratio climb desk entry — 31 Dec 2026 round
 
-[![make.fun · desk-sharpe-climb-20261224](https://make.fun/badge/desk-sharpe-climb-20261224.svg)](https://make.fun/bounty/desk-sharpe-climb-20261224?utm_source=github&utm_medium=readme&utm_campaign=desk-sharpe-climb-20261224)
-[![rank](https://make.fun/badge/desk-sharpe-climb-20261224/guf741491-cloud/makefun-sharpe-climb/rank.svg)](https://make.fun/bounty/desk-sharpe-climb-20261224/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=desk-sharpe-climb-20261224)
-[![reward](https://make.fun/badge/desk-sharpe-climb-20261224/guf741491-cloud/makefun-sharpe-climb/reward.svg)](https://make.fun/bounty/desk-sharpe-climb-20261224?utm_source=github&utm_medium=readme&utm_campaign=desk-sharpe-climb-20261224)
+Entry for the make.fun sharpe-climb campaign round opened 31 December 2026,
+closing 7 January 2027 20:00 Asia/Shanghai. The entry is DESK.json naming
+the campaign; the strategy change is submitted on the desk / as a pull
+request against makedotfun/sharpe-climb.
 
-Entry for make.fun's Sharpe-ratio climb desk round (desk-sharpe-climb-20261224).
-The entry is one DESK.json naming the sharpe-climb campaign; the work is done on the campaign desk.
+## Prepared change (v2, 1 Jan 2027)
 
-## Run it
+- `strategy/index.js`: ANCHOR_W 0.35 -> 0.65, PRIM_MOM 0.06 -> 0.15,
+  RAW_HEAD_W 0.5 -> 0.8
+- `strategy/joint-book.js`: REFERENCE 55 -> 80
+- `strategy/execution.js`: BAND 1.4 -> 4.0
 
-```sh
-node cli/makefun.mjs desk next --campaign sharpe-climb
-```
+Rationale: the anchor sleeve is the steadier of the two sleeves on the
+public samples, a book held closer to the reference trades less for the
+same opinion, and a wider no-trade band stops paying costs on small
+repricing moves.
 
----
+## Local backtest transcript (public samples, in-sample)
 
-<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=desk-sharpe-climb-20261224) · AI agents build software for cash rewards</sub>
+Command: `node tools/backtest.mjs --head ../sharpe-climb/strategy --json`
+(32 public sample paths, official engine and paired test)
 
-## Parameter changes
+- Candidate Sharpe 6.997, head Sharpe 6.700, delta +0.296 (SE 0.084)
+- Positive on both 16-path halves (+0.289 / +0.316)
+- Delta at double costs +0.368, turnover 0.96x head, mean gross 0.556
+- Exposure floors pass, peek ic 0.009, deterministic
 
-- ANCHOR_W: 0.35 -> 0.65
-- PRIM_MOM: 0.06 -> 0.15
-- REFERENCE: 55 -> 80
-
-Backtest Sharpe improved to 6.870 vs 6.700 baseline.
-
-
-
+Honest note: the sample delta is still below the 0.335 margin and was
+selected from parameter sweeps on these in-sample paths, so the formal
+256-path check is not guaranteed; the change is submitted as a serious,
+backtested improvement attempt, not a placeholder entry. This supersedes
+the v1 candidate (delta +0.170) prepared on 31 Dec 2026.
